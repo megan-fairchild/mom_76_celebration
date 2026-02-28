@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocery List — Mom's Garden Celebration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #9CAF88;
+      --accent: #D4869C;
+      --text: #2F4F4F;
+      --text-muted: #6B8E7B;
+      --heading-color: #3B6B3B;
+      --border: rgba(156,175,136,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── Screen-only toolbar ── */
+    .toolbar {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar a {
+      font-size: 14px; color: var(--text-muted);
+      text-decoration: none; padding: 6px 16px;
+      border: 1px solid var(--border); border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .toolbar a:hover {
+      color: var(--accent); border-color: var(--accent);
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .btn-print {
+      background: var(--primary); color: #fff;
+    }
+    .btn-print:hover { background: #7a9668; }
+    .btn-export {
+      background: var(--accent); color: #fff;
+    }
+    .btn-export:hover { background: #c06080; }
+    .btn-copy {
+      background: #fff; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--heading-color); color: #fff;
+      padding: 10px 24px; border-radius: 20px;
+      font-size: 13px; font-weight: 600;
+      opacity: 0; transition: opacity 0.3s;
+      pointer-events: none; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    /* ── Page content ── */
+    .page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .page-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--heading-color);
+      letter-spacing: 1px;
+    }
+    .page-title .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    .page-title .event-info {
+      font-size: 14px;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    hr.divider {
+      border: none; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      margin: 20px 0 28px;
+    }
+
+    /* ── Grocery categories ── */
+    .grocery-cat {
+      margin-bottom: 24px;
+      break-inside: avoid;
+    }
+    .grocery-cat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--heading-color);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .grocery-cat ul {
+      list-style: none; padding: 0;
+      columns: 2; column-gap: 24px;
+    }
+    .grocery-cat ul li {
+      padding: 4px 0;
+      font-size: 15px;
+      break-inside: avoid;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .grocery-cat ul li .box {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--primary);
+      border-radius: 3px;
+      flex-shrink: 0;
+      position: relative;
+      top: 1px;
+    }
+
+    .grocery-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 32px;
+    }
+
+    /* ── Footer ── */
+    .print-footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* ── Print styles ── */
+    @media print {
+      .toolbar { display: none !important; }
+      .toast { display: none !important; }
+      body { font-size: 12px; }
+      .page { padding: 16px; max-width: 100%; }
+      .page-title h1 { font-size: 20px; }
+      .grocery-cat ul { columns: 2; }
+      .grocery-cat ul li { font-size: 12px; }
+    }
+
+    @media (max-width: 500px) {
+      .grocery-cat ul { columns: 1; }
+      .grocery-two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Toolbar (hidden in print) ── -->
+  <div class="toolbar">
+    <a href="../meals.html">← Back to Meals</a>
+    <button class="btn btn-print" onclick="window.print()" aria-label="Print grocery list">🖨️ Print</button>
+    <button class="btn btn-export" onclick="exportText()" aria-label="Export as text file">📄 Export .txt</button>
+    <button class="btn btn-copy" onclick="copyToClipboard()" aria-label="Copy to clipboard">📋 Copy</button>
+  </div>
+
+  <div class="page">
+    <div class="page-title">
+      <h1>🛒 Grocery Shopping List</h1>
+      <div class="subtitle">Mom's Garden Celebration</div>
+      <div class="event-info">February 28, 2026 · Snohomish, WA</div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="grocery-two-col">
+
+      <div>
+        <div class="grocery-cat">
+          <h3>🐟 Protein</h3>
+          <ul>
+            <li><span class="box"></span> Salmon fillets, 4 (6 oz each)</li>
+          </ul>
+        </div>
+
+        <div class="grocery-cat">
+          <h3>🥬 Produce</h3>
+          <ul>
+            <li><span class="box"></span> Baby carrots, 1 bag</li>
+            <li><span class="box"></span> Celery stalks, 1 bunch</li>
+            <li><span class="box"></span> Cherry tomatoes, 1 pint</li>
+            <li><span class="box"></span> Cucumber, 1½</li>
+            <li><span class="box"></span> Sugar snap peas, 1 cup</li>
+            <li><span class="box"></span> Mixed greens (spring mix), 5 oz</li>
+            <li><span class="box"></span> Red onion, 1 small</li>
+            <li><span class="box"></span> Baby potatoes (red/gold), 2 lbs</li>
+            <li><span class="box"></span> Lemons, 2</li>
+            <li><span class="box"></span> Garlic, 1 head</li>
+            <li><span class="box"></span> Fresh dill, 1 bunch</li>
+            <li><span class="box"></span> Fresh parsley, 1 bunch</li>
+            <li><span class="box"></span> Fresh rosemary, 3+ sprigs</li>
+          </ul>
+        </div>
+
+        <div class="grocery-cat">
+          <h3>🍮 Bread Pudding</h3>
+          <ul>
+            <li><span class="box"></span> French bread or brioche, ½ loaf</li>
+            <li><span class="box"></span> Heavy cream, 1¼ cups total</li>
+            <li><span class="box"></span> Brown sugar, 1 cup total</li>
+            <li><span class="box"></span> Bourbon, small bottle</li>
+            <li><span class="box"></span> Cinnamon &amp; nutmeg</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="grocery-cat">
+          <h3>🧈 Dairy &amp; Cold</h3>
+          <ul>
+            <li><span class="box"></span> Butter, 1 lb</li>
+            <li><span class="box"></span> Milk, ½ cup</li>
+            <li><span class="box"></span> Eggs, ½ dozen</li>
+            <li><span class="box"></span> Vanilla ice cream, 1 pint</li>
+            <li><span class="box"></span> Sharp cheddar or brie, 6 oz</li>
+            <li><span class="box"></span> Hummus, 1 container</li>
+          </ul>
+        </div>
+
+        <div class="grocery-cat">
+          <h3>🫙 Pantry</h3>
+          <ul>
+            <li><span class="box"></span> Olive oil</li>
+            <li><span class="box"></span> Dijon mustard</li>
+            <li><span class="box"></span> Panko breadcrumbs, ½ cup</li>
+            <li><span class="box"></span> Balsamic vinegar</li>
+            <li><span class="box"></span> Honey</li>
+            <li><span class="box"></span> Vanilla extract</li>
+            <li><span class="box"></span> All-purpose flour</li>
+            <li><span class="box"></span> Sugar</li>
+            <li><span class="box"></span> Garlic powder</li>
+            <li><span class="box"></span> Salt, pepper, flaky sea salt</li>
+          </ul>
+        </div>
+
+        <div class="grocery-cat">
+          <h3>🍞 Bakery &amp; Bread</h3>
+          <ul>
+            <li><span class="box"></span> Baguette or crusty bread</li>
+            <li><span class="box"></span> Crackers for crudité board</li>
+          </ul>
+        </div>
+
+        <div class="grocery-cat">
+          <h3>🥤 Drinks</h3>
+          <ul>
+            <li><span class="box"></span> Sparkling cider, 1 bottle</li>
+            <li><span class="box"></span> Tea bags (chamomile, Earl Grey)</li>
+            <li><span class="box"></span> Coffee (regular &amp; decaf)</li>
+            <li><span class="box"></span> Apple cider + cinnamon sticks</li>
+            <li><span class="box"></span> White wine (optional)</li>
+          </ul>
+        </div>
+
+        <div class="grocery-cat">
+          <h3>🌸 Extras</h3>
+          <ul>
+            <li><span class="box"></span> Fresh flowers for centerpiece</li>
+            <li><span class="box"></span> Candles for the table</li>
+            <li><span class="box"></span> Nice napkins</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="print-footer">
+      🌷 Mom's Garden Celebration · February 28, 2026
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function getGroceryText() {
+      const lines = ['GROCERY LIST — Mom\'s Garden Celebration', 'February 28, 2026 · Snohomish, WA', ''];
+      document.querySelectorAll('.grocery-cat').forEach(cat => {
+        const title = cat.querySelector('h3').textContent.trim();
+        lines.push(title);
+        lines.push('─'.repeat(title.length));
+        cat.querySelectorAll('li').forEach(li => {
+          const text = li.textContent.trim();
+          lines.push('☐ ' + text);
+        });
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function exportText() {
+      const text = getGroceryText();
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'grocery-list-garden-celebration.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('✓ Downloaded grocery-list.txt');
+    }
+
+    function copyToClipboard() {
+      const text = getGroceryText();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('✓ Copied to clipboard!');
+      }).catch(() => {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✓ Copied to clipboard!');
+      });
+    }
+  </script>
+
+</body>
+</html>

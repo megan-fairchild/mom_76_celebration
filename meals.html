@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mom's Garden Celebration — Meals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="event-hub.html" class="nav-brand">🌿 GARDEN CELEBRATION</a>
+      <div class="nav-links">
+        <a href="index.html">Card</a>
+        <a href="event-hub.html">Hub</a>
+        <a href="itinerary.html">Itinerary</a>
+        <a href="meals.html" class="active">Meals</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="emblem">🍽️</div>
+    <h1>The Garden Feast</h1>
+    <div class="subtitle">Every dish made with love</div>
+  </div>
+
+  <div class="container">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  APPETIZER                              -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="garden-crudite">
+      <h4>🥕 Garden Crudité Board</h4>
+      <div class="r-when">Appetizer · 12:45 PM</div>
+
+      <div class="r-label">Ingredients</div>
+      <ul>
+        <li>Baby carrots, 1 bag</li>
+        <li>Celery stalks, 4–5, cut into sticks</li>
+        <li>Cherry tomatoes, 1 pint</li>
+        <li>Cucumber, 1, sliced into rounds</li>
+        <li>Sugar snap peas, 1 cup</li>
+        <li>Hummus, 1 container (or ranch dip)</li>
+        <li>Crackers or sliced baguette</li>
+        <li>Sharp cheddar or brie, 6 oz wedge</li>
+      </ul>
+
+      <div class="r-label">Directions</div>
+      <ol>
+        <li>Wash and prep all vegetables. Arrange on a large board or platter.</li>
+        <li>Place hummus or dip in a small bowl in the center.</li>
+        <li>Fan crackers and cheese wedges on the sides.</li>
+        <li>Add a sprig of fresh rosemary or thyme for a garden touch.</li>
+      </ol>
+
+      <div class="r-note">
+        Make-ahead friendly: prep veggies the night before, store in damp paper towels in zip bags. Assemble the board 30 minutes before guests arrive.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  MAIN COURSE — Option A (default)      -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="herb-salmon" data-slot="main" data-option="A">
+      <button class="swap-toggle" onclick="swapMeal('main')" aria-label="Swap to alternative main course">⇄ SWAP</button>
+      <h4>🐟 Herb-Crusted Salmon</h4>
+      <div class="r-when">Main Course · 1:30 PM — Option A</div>
+
+      <div class="r-label">Ingredients</div>
+      <ul>
+        <li>Salmon fillets, 4 (6 oz each, skin-on)</li>
+        <li>Dijon mustard, 2 tbsp</li>
+        <li>Panko breadcrumbs, ½ cup</li>
+        <li>Fresh dill, 2 tbsp, chopped</li>
+        <li>Fresh parsley, 2 tbsp, chopped</li>
+        <li>Lemon, 1, zested and juiced</li>
+        <li>Garlic, 2 cloves, minced</li>
+        <li>Olive oil, 2 tbsp</li>
+        <li>Salt & black pepper</li>
+      </ul>
+
+      <div class="r-label">Directions</div>
+      <ol>
+        <li>Preheat oven to 400°F. Line a baking sheet with parchment paper.</li>
+        <li>Pat salmon dry with paper towels and place skin-side down on the sheet.</li>
+        <li>Brush each fillet with Dijon mustard.</li>
+        <li>Mix panko, dill, parsley, lemon zest, garlic, and olive oil. Season with salt & pepper.</li>
+        <li>Press the herb mixture evenly onto the top of each fillet.</li>
+        <li>Bake 14–16 minutes until the crust is golden and salmon flakes easily.</li>
+        <li>Squeeze fresh lemon juice over the top before serving.</li>
+      </ol>
+
+      <div class="r-note">
+        The salmon pairs beautifully with the rosemary potatoes below. For Mom's special plate, add an extra lemon wedge garnish. 🍋
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  MAIN COURSE — Option B (swap)         -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="beef-tenderloin" data-slot="main" data-option="B" style="display:none;">
+      <button class="swap-toggle" onclick="swapMeal('main')" aria-label="Swap to alternative main course">⇄ SWAP</button>
+      <h4>🥩 Rosemary Garlic Beef Tenderloin</h4>
+      <div class="r-when">Main Course · 1:30 PM — Option B</div>
+
+      <div class="r-label">Ingredients</div>
+      <ul>
+        <li>Beef tenderloin, 2 lbs (center-cut)</li>
+        <li>Fresh rosemary, 3 sprigs, minced</li>
+        <li>Garlic, 6 cloves, minced</li>
+        <li>Olive oil, 3 tbsp</li>
+        <li>Butter, 2 tbsp</li>
+        <li>Dijon mustard, 1 tbsp</li>
+        <li>Salt & black pepper</li>
+        <li>Kitchen twine for tying</li>
+      </ul>
+
+      <div class="r-label">Directions</div>
+      <ol>
+        <li>Remove beef from fridge 30 minutes before cooking. Pat dry and tie with twine at 2" intervals.</li>
+        <li>Mix rosemary, garlic, olive oil, mustard, salt, and pepper into a paste. Rub all over the beef.</li>
+        <li>Preheat oven to 425°F.</li>
+        <li>Sear beef in a hot oven-safe skillet with butter, 2 minutes per side, until browned all over.</li>
+        <li>Transfer to oven and roast 20–25 minutes for medium-rare (125°F internal).</li>
+        <li>Rest 10 minutes before slicing into ½" medallions.</li>
+      </ol>
+
+      <div class="r-note">
+        Meat & potatoes perfection. Rest is crucial — don't skip it! Slice against the grain for the most tender bites.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  SIDE — Roasted Potatoes               -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="rosemary-potatoes">
+      <h4>🥔 Roasted Rosemary Potatoes</h4>
+      <div class="r-when">Side Dish · Serves with Main</div>
+
+      <div class="r-label">Ingredients</div>
+      <ul>
+        <li>Baby potatoes (red or gold), 2 lbs, halved</li>
+        <li>Olive oil, 3 tbsp</li>
+        <li>Fresh rosemary, 2 sprigs, minced</li>
+        <li>Garlic powder, 1 tsp</li>
+        <li>Salt & pepper</li>
+        <li>Flaky sea salt for finishing</li>
+      </ul>
+
+      <div class="r-label">Directions</div>
+      <ol>
+        <li>Preheat oven to 425°F. Line a sheet pan with parchment.</li>
+        <li>Toss potatoes with olive oil, rosemary, garlic powder, salt, and pepper.</li>
+        <li>Spread cut-side down in a single layer.</li>
+        <li>Roast 30–35 minutes, flipping once, until golden and crispy.</li>
+        <li>Finish with a sprinkle of flaky sea salt.</li>
+      </ol>
+
+      <div class="r-note">
+        If making alongside the salmon, put potatoes in first at 425°F, then drop temp to 400°F when the salmon goes in for the final 15 minutes.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  SIDE — Garden Salad                   -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="garden-salad">
+      <h4>🥗 Simple Garden Salad</h4>
+      <div class="r-when">Side · Served with Main</div>
+
+      <div class="r-label">Ingredients</div>
+      <ul>
+        <li>Mixed greens (spring mix), 5 oz bag</li>
+        <li>Cherry tomatoes, ½ pint, halved</li>
+        <li>Cucumber, ½, sliced thin</li>
+        <li>Red onion, 2–3 thin rings</li>
+        <li>Olive oil, 2 tbsp</li>
+        <li>Balsamic vinegar, 1 tbsp</li>
+        <li>Honey, 1 tsp</li>
+        <li>Salt & pepper</li>
+      </ul>
+
+      <div class="r-label">Directions</div>
+      <ol>
+        <li>Toss greens, tomatoes, cucumber, and onion in a large bowl.</li>
+        <li>Whisk olive oil, balsamic, honey, salt, and pepper.</li>
+        <li>Dress the salad just before serving.</li>
+      </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  TREAT — Salted Caramel Bread Pudding  -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="bread-pudding">
+      <h4>🍮 Salted Caramel Bread Pudding</h4>
+      <div class="r-when">Birthday Treat · 3:00 PM</div>
+
+      <div class="r-label">Bread Pudding</div>
+      <ul>
+        <li>Day-old French bread or brioche, 6 cups, cubed (about ½ loaf)</li>
+        <li>Eggs, 3 large</li>
+        <li>Heavy cream, 1 cup</li>
+        <li>Whole milk, ½ cup</li>
+        <li>Brown sugar, ½ cup (packed)</li>
+        <li>Vanilla extract, 1½ tsp</li>
+        <li>Cinnamon, 1 tsp</li>
+        <li>Nutmeg, ¼ tsp</li>
+        <li>Salt, ¼ tsp</li>
+        <li>Butter, 2 tbsp, melted (plus extra for dish)</li>
+      </ul>
+
+      <div class="r-label">Bourbon Caramel Sauce</div>
+      <ul>
+        <li>Butter, 4 tbsp</li>
+        <li>Brown sugar, ½ cup (packed)</li>
+        <li>Heavy cream, ¼ cup</li>
+        <li>Bourbon, 2 tbsp (or to taste)</li>
+        <li>Vanilla extract, ½ tsp</li>
+        <li>Flaky sea salt, for finishing</li>
+      </ul>
+
+      <div class="r-label">Directions</div>
+      <ol>
+        <li>Preheat oven to 350°F. Butter an 8×8 or 9" round baking dish generously.</li>
+        <li>Spread bread cubes in the dish. If the bread is fresh, toast the cubes at 300°F for 10 minutes to dry them slightly.</li>
+        <li>Whisk eggs, cream, milk, brown sugar, melted butter, vanilla, cinnamon, nutmeg, and salt until smooth.</li>
+        <li>Pour custard evenly over the bread. Press down gently so every piece soaks it up. Let sit 15–20 minutes (or refrigerate overnight).</li>
+        <li>Bake 40–45 minutes until puffed and golden, with the center just set (a slight jiggle is fine).</li>
+        <li><strong>Bourbon caramel:</strong> Melt butter in a small saucepan over medium heat. Stir in brown sugar and cook 2 minutes until bubbly.</li>
+        <li>Add cream — it will bubble up. Stir until smooth, then remove from heat.</li>
+        <li>Stir in bourbon and vanilla. Add more bourbon if you like it boozy.</li>
+        <li>Drizzle warm bourbon caramel generously over the bread pudding. Finish with flaky sea salt. Serve with vanilla ice cream. 🍦</li>
+      </ol>
+
+      <div class="r-note">
+        The bourbon cooks off just enough to leave warmth without the burn — completely crowd-friendly. For the little one's portion, set aside some before drizzling the bourbon sauce, or make a small batch without bourbon. Can be assembled the night before and baked in the morning — just add 5 minutes to bake time from cold.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!--  DRINKS                                -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="recipe-card" id="drinks">
+      <h4>🫖 Drinks & Beverages</h4>
+      <div class="r-when">Throughout the Day</div>
+
+      <div class="r-label">Warm Options (perfect for the chilly day!)</div>
+      <ul>
+        <li>Hot tea — chamomile, Earl Grey, or green</li>
+        <li>Coffee — regular and decaf</li>
+        <li>Hot apple cider with a cinnamon stick</li>
+      </ul>
+
+      <div class="r-label">With Lunch</div>
+      <ul>
+        <li>Sparkling cider (celebratory & kid-friendly!)</li>
+        <li>Crisp white wine — Sauvignon Blanc or Pinot Grigio (optional)</li>
+        <li>Lemon water with fresh herbs</li>
+      </ul>
+
+      <div class="r-note">
+        Set out the hot beverage station when guests arrive. The warm drinks on a chilly February day will feel like a hug.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  GROCERY LIST                          -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="container" id="grocery">
+    <div class="section-header"><h2>🛒 Grocery List</h2></div>
+
+    <div style="text-align:center; margin-bottom:20px;">
+      <div style="display:inline-block; background:rgba(212,134,156,0.08); border:1px solid rgba(212,134,156,0.2); border-radius:12px; padding:8px 20px; font-size:12px; color:#D4869C;">
+        ✓ Checkboxes save automatically — come back anytime to update your list
+      </div>
+      <div style="margin-top:10px;">
+        <a href="printables/grocery-list.html" style="display:inline-block; font-family:'Playfair Display',serif; font-size:12px; color:#D4869C; border:1px solid #D4869C; padding:6px 18px; border-radius:20px; text-decoration:none; transition:all 0.3s; letter-spacing:0.5px;">🖨️ Printable / Export Version</a>
+      </div>
+    </div>
+
+    <div class="grocery-grid">
+
+      <div class="grocery-section">
+        <h4>🐟 Protein</h4>
+        <ul>
+          <li><label class="grocery-check" data-cat="protein"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Salmon fillets, 4 (6 oz each)</span></label></li>
+          <li class="swap-item-beef" style="display:none;"><label class="grocery-check" data-cat="protein"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Beef tenderloin, 2 lbs center-cut</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🥬 Produce</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Baby carrots, 1 bag</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Celery stalks, 1 bunch</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Cherry tomatoes, 1 pint</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Cucumber, 1½</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Sugar snap peas, 1 cup</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Mixed greens (spring mix), 5 oz</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Red onion, 1 small</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Baby potatoes (red or gold), 2 lbs</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Lemons, 2</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Garlic, 1 head</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Fresh dill, 1 bunch</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Fresh parsley, 1 bunch</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Fresh rosemary, 3+ sprigs</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🍮 Bread Pudding</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>French bread or brioche, ½ loaf (day-old best)</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Heavy cream, 1¼ cups total</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Brown sugar, 1 cup total</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Bourbon, small bottle (2+ tbsp needed)</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Cinnamon &amp; nutmeg</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🧈 Dairy & Cold</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Butter, 1 lb (cooking + bread pudding)</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Milk, ½ cup</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Eggs, ½ dozen</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Vanilla ice cream, 1 pint</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Sharp cheddar or brie, 6 oz</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Hummus, 1 container</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🫙 Pantry</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Olive oil</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Dijon mustard</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Panko breadcrumbs, ½ cup</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Balsamic vinegar</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Honey</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Vanilla extract</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>All-purpose flour</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Sugar</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Garlic powder</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Salt, pepper, flaky sea salt</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🍞 Bakery & Bread</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Baguette or crusty bread</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Crackers for crudité board</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🥤 Drinks</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Sparkling cider, 1 bottle</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Tea bags (chamomile, Earl Grey)</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Coffee (regular & decaf)</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Apple cider + cinnamon sticks</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>White wine (optional)</span></label></li>
+        </ul>
+      </div>
+
+      <div class="grocery-section">
+        <h4>🌸 Extras</h4>
+        <ul>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Fresh flowers for centerpiece</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Candles for the table</span></label></li>
+          <li><label class="grocery-check"><input type="checkbox" onchange="toggleGrocery(this)"> <span>Nice napkins</span></label></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-emblem">🌷</div>
+    Made with love, served with heart.
+  </div>
+
+  <script>
+    // ── Grocery Checkbox Persistence ──
+    const STORAGE_KEY = 'garden-celebration-grocery';
+
+    function loadGroceryState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        document.querySelectorAll('.grocery-check input[type=checkbox]').forEach((cb, i) => {
+          if (saved[i]) {
+            cb.checked = true;
+            cb.closest('.grocery-check').classList.add('checked');
+          }
+        });
+      } catch(e) {}
+    }
+
+    function toggleGrocery(cb) {
+      const label = cb.closest('.grocery-check');
+      label.classList.toggle('checked', cb.checked);
+      saveGroceryState();
+    }
+
+    function saveGroceryState() {
+      const state = {};
+      document.querySelectorAll('.grocery-check input[type=checkbox]').forEach((cb, i) => {
+        if (cb.checked) state[i] = true;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // ── Meal Swap ──
+    const SWAP_KEY = 'garden-celebration-swaps';
+
+    function swapMeal(slot) {
+      const cards = document.querySelectorAll(`[data-slot="${slot}"]`);
+      if (cards.length < 2) return;
+
+      let activeIdx = -1;
+      cards.forEach((card, i) => {
+        if (card.style.display !== 'none') activeIdx = i;
+      });
+
+      const nextIdx = (activeIdx + 1) % cards.length;
+      cards.forEach((card, i) => {
+        card.style.display = i === nextIdx ? '' : 'none';
+      });
+
+      // Toggle grocery items
+      const showBeef = cards[nextIdx].dataset.option === 'B';
+      document.querySelectorAll('.swap-item-beef').forEach(el => {
+        el.style.display = showBeef ? '' : 'none';
+      });
+
+      // Save swap state
+      const swaps = JSON.parse(localStorage.getItem(SWAP_KEY) || '{}');
+      swaps[slot] = cards[nextIdx].dataset.option;
+      localStorage.setItem(SWAP_KEY, JSON.stringify(swaps));
+    }
+
+    function loadSwapState() {
+      try {
+        const swaps = JSON.parse(localStorage.getItem(SWAP_KEY) || '{}');
+        Object.entries(swaps).forEach(([slot, option]) => {
+          const cards = document.querySelectorAll(`[data-slot="${slot}"]`);
+          cards.forEach(card => {
+            card.style.display = card.dataset.option === option ? '' : 'none';
+          });
+          if (option === 'B') {
+            document.querySelectorAll('.swap-item-beef').forEach(el => {
+              el.style.display = '';
+            });
+          }
+        });
+      } catch(e) {}
+    }
+
+    // Init
+    loadGroceryState();
+    loadSwapState();
+  </script>
+
+</body>
+</html>
